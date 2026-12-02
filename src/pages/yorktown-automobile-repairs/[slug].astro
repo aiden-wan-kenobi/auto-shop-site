@@ -1,0 +1,47 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Actions from '../../components/Actions.astro';
+import Icon from '../../components/Icon.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import { breadcrumbs, servicesPath } from '../../data/business.mjs';
+import { categories, services, serviceHref } from '../../data/services.mjs';
+
+export function getStaticPaths() {
+  return services.map(service => ({ params: { slug: service.slug }, props: { service } }));
+}
+const { service } = Astro.props;
+const category = categories[service.category];
+const items = [
+  { label: 'Auto repair services', href: servicesPath },
+  { label: service.title, href: serviceHref(service.slug) },
+];
+const related = services.filter(item => item.category === service.category && item.slug !== service.slug).slice(0,3);
+---
+<Layout title={service.title + ' in Yorktown, IN | Mark’s Service Center'} description={service.intro} schema={breadcrumbs(items)}>
+  <PageHeader heading={service.title + ' in Yorktown, IN'} intro={service.intro} items={items} eyebrow={category.name}/>
+  <section class="section">
+    <div class="shell content-grid">
+      <div class="prose">
+        <h2>What we can help with</h2>
+        <ul>{service.includes.map((item: string) => <li>{item}</li>)}</ul>
+        <h2>What to look out for</h2>
+        <p>{service.signs}</p>
+        {service.question && <details class="faq"><summary>{service.question}<Icon name="plus" size={17}/></summary><p>{service.answer}</p></details>}
+      </div>
+      <aside class="cta-card">
+        <h2>Schedule a visit</h2>
+        <p>Bring your year, make, model, and any recent changes you’ve noticed. Call if you’d like to discuss the symptoms first.</p>
+        <Actions/>
+        <a class="text-link cta-detail-link" href="/appointments">What to have handy when you book</a>
+      </aside>
+    </div>
+  </section>
+  <section class="section related"><div class="shell">
+    <div class="section-heading">
+      <h2>Related services</h2>
+      <a class="text-link" href={servicesPath + '#' + category.id}>Browse {category.name.toLowerCase()}</a>
+    </div>
+    <div class="service-grid">{related.map(item => <ServiceCard service={item} description={item.summary}/>)}</div>
+  </div></section>
+</Layout>

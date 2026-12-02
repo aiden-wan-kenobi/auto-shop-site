@@ -1,0 +1,30 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import Actions from '../../components/Actions.astro';
+import { breadcrumbs } from '../../data/business.mjs';
+import { bySlug } from '../../data/services.mjs';
+import { vehicles, vehicleHref } from '../../data/vehicles.mjs';
+
+export function getStaticPaths() {
+  return vehicles.map(vehicle => ({ params: { slug: vehicle.slug }, props: { vehicle } }));
+}
+const { vehicle } = Astro.props;
+const title = vehicle.make + ' Repair & Maintenance in Yorktown, IN';
+const items = [{ label: 'Vehicles we service', href: '/vehicles' }, { label: vehicle.make, href: vehicleHref(vehicle.slug) }];
+---
+<Layout title={title + ' | Mark’s Service Center'} description={vehicle.focus} schema={breadcrumbs(items)}>
+  <PageHeader heading={title} intro={'Visit Mark’s in Yorktown for independent service for your ' + vehicle.make + '. Call with your model and service needs to discuss your visit.'} items={items}/>
+  <section class="section"><div class="shell content-grid">
+    <div class="prose">
+      <h2>Planning your visit</h2><p>{vehicle.focus}</p>
+      <p>Have your year, model, and current mileage handy. Examples include the {vehicle.examples}.</p>
+    </div>
+    <aside class="cta-card"><h2>Schedule service</h2><Actions/></aside>
+  </div></section>
+  <section class="section related"><div class="shell">
+    <h2>Services to consider</h2>
+    <div class="service-grid">{vehicle.links.map((slug: string) => <ServiceCard service={bySlug.get(slug)}/>)}</div>
+  </div></section>
+</Layout>

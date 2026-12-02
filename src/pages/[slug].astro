@@ -1,0 +1,114 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Actions from '../components/Actions.astro';
+import Icon from '../components/Icon.astro';
+import ShopVisit from '../components/ShopVisit.astro';
+import ServiceFinder from '../components/ServiceFinder.astro';
+import { breadcrumbs, business, servicesPath, shopSchema } from '../data/business.mjs';
+import { pages, reviews } from '../data/pages.mjs';
+
+export function getStaticPaths() {
+  return pages.map(page => ({ params: { slug: page.slug }, props: { page } }));
+}
+const { page } = Astro.props;
+const items = [{ label: page.label, href: '/' + page.slug }];
+const crumbs = breadcrumbs(items);
+const schema = page.slug === 'contact' ? { '@context': 'https://schema.org', '@graph': [shopSchema, crumbs] } : crumbs;
+---
+<Layout title={page.title} description={page.intro} schema={schema}>
+  <PageHeader heading={page.heading} intro={page.intro} items={items}>
+    {['appointments', 'contact'].includes(page.slug) && <Actions slot="actions" dark={true} label={page.slug === 'appointments' ? 'Continue to AutoLeap' : 'Book online'}/>}
+  </PageHeader>
+  {page.slug === 'about' && <section class="section"><div class="shell split">
+    <div class="prose">
+      <h2>Meet your local repair team</h2>
+      <p>Our ASE-certified technicians handle preventive maintenance, brake and suspension repairs, engine diagnostics, and more for most makes and models. We’re a AAA Approved Auto Repair shop.</p>
+      <h2>We stand behind our work</h2>
+      <p>Ask about our 24-month / 24,000-mile parts and labor warranty and what applies to your repair. You can use the waiting room, Wi-Fi, and TV while you’re here.</p>
+      <a class="text-link" href={servicesPath}>Explore our services <Icon name="chevron" size={16}/></a>
+      <Actions/>
+      <p><a href="/msc-news">Read shop news</a> or <a href="/blogs">browse car care tips</a>.</p>
+    </div>
+    <img class="about-photo" src="/images/shop-bay.webp" alt="Inside the Mark’s Service Center service bays" width="588" height="337"/>
+  </div></section>}
+
+  {page.slug === 'appointments' && <section class="section"><div class="shell content-grid">
+    <div class="prose">
+      <h2>What to include when you book</h2>
+      <ul><li>Your vehicle’s year, make, model, and mileage.</li><li>The service you’d like or the symptom you’ve noticed.</li><li>How best to reach you if the shop needs more information.</li></ul>
+      <p>Tell us what you’re hearing, seeing, or feeling and when it happens. For urgent concerns, call the shop during business hours.</p>
+    </div>
+    <aside class="cta-card">
+      <h2>Find the shop</h2>
+      <address>{business.street}<br/>{business.city}</address>
+      <p>{business.hours}<br/>Closed Saturday and Sunday.</p>
+      <a class="text-link" href={business.directions}><Icon name="pin" size={17}/>Get directions</a>
+    </aside>
+  </div></section>}
+
+  {page.slug === 'contact' && <section class="section"><div class="shell">
+    <ShopVisit/>
+    <p class="section-cta"><a href="/opt-in">Questions about service texts?</a></p>
+  </div></section>}
+
+  {page.slug === 'directions' && <section class="section"><div class="shell">
+    <ShopVisit/>
+    <div class="section-cta"><Actions/></div>
+  </div></section>}
+
+  {page.slug === 'specials' && <section class="section"><div class="shell content-grid">
+    <div class="prose"><h2>Ask about current offers</h2>
+      <p>Let us know which service you need when you call. We can confirm any available offer, eligibility, and pricing for your vehicle.</p>
+      <p>See what’s included in an <a href={servicesPath + '/oil-change'}>oil change</a> or <a href={servicesPath + '/brake-repair-and-service-in-yorktown-in'}>brake service</a> before scheduling.</p>
+      <p><a href="/my-rewards-program">Contact us about an existing rewards balance.</a></p>
+    </div>
+    <aside class="cta-card"><h2>Planning a visit?</h2><Actions/></aside>
+  </div></section>}
+
+  {page.slug === 'reviews' && <section class="section"><div class="shell prose">
+    <div class="section-heading"><h2>Customer experiences</h2><a class="button outline" href="/leave-a-review">Leave a review</a></div>
+    <div class="service-grid">
+      {reviews.map(({ quote, name, date }) => <figure class="review-card"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“{quote}”</blockquote><figcaption><cite>{name} · {date}</cite></figcaption></figure>)}
+    </div>
+    <a class="text-link" href={business.maps}>See the shop on Google Maps <Icon name="chevron" size={16}/></a>
+  </div></section>}
+
+  {page.slug === 'leave-a-review' && <section class="section"><div class="shell content-grid">
+    <div class="prose">
+      <h2>Leave a Google review</h2>
+      <p>Open our Google Maps listing, choose <strong>Reviews</strong>, and select <strong>Write a review</strong>. You may be asked to sign in to your Google account.</p>
+      <a class="button primary" href={business.maps}>Open our Google listing</a>
+    </div>
+    <aside class="cta-card"><h2>Need to reach us?</h2><p>Call about a visit, an invoice, or a concern you’d like to discuss directly.</p><a href={business.tel}>{business.phone}</a></aside>
+  </div></section>}
+
+  {page.slug === 'careers' && <section class="section"><div class="shell prose">
+    <h2>Automotive technician opportunities</h2>
+    <p>We work on a broad mix of vehicles and services, from maintenance and brakes to electrical diagnosis and engine repair. When you call, tell us about your experience, training, and the kind of work you’re looking for.</p>
+    <a class="button primary" href={business.tel}><Icon name="phone" size={18}/>Ask about openings</a>
+  </div></section>}
+
+  {page.slug === 'cars-for-sale' && <section class="section"><div class="shell prose">
+    <h2>Check availability</h2>
+    <p>If you’re asking about a particular car, have the year, make, and model handy so we can identify it.</p>
+    <a class="button primary" href={business.tel}><Icon name="phone" size={18}/>{business.phone}</a>
+  </div></section>}
+
+  {['my-rewards-program', 'opt-in'].includes(page.slug) && <section class="section"><div class="shell prose">
+    <h2>Contact the Yorktown shop</h2><p>{business.hours}</p>
+    <a class="button primary" href={business.tel}><Icon name="phone" size={18}/>{business.phone}</a>
+  </div></section>}
+
+  {page.slug === 'msc-news' && <section class="section"><div class="shell prose">
+    <h2>Online appointment requests are here</h2>
+    <p>You can now tell us what your vehicle needs and request service through AutoLeap. We’re also available by phone during shop hours.</p>
+    <Actions/>
+    <p><a href="/specials">Check on service specials</a> or <a href="/blogs">browse car care tips</a>.</p>
+  </div></section>}
+
+  {page.slug === 'blogs' && <section class="section finder-section"><div class="shell split">
+    <div class="finder-copy"><h2>What have you noticed?</h2><p>Start with a symptom and learn what to share when you schedule service.</p></div>
+    <ServiceFinder/>
+  </div></section>}
+</Layout>

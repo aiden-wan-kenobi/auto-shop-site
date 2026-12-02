@@ -1,0 +1,36 @@
+---
+import Icon from './Icon.astro';
+const { heading, intro, items, eyebrow } = Astro.props;
+const hasAside = Astro.slots.has('aside');
+---
+<div class="inner-hero">
+  <div class="shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      {items.map((item: { label: string; href: string }, index: number) => (
+        <Fragment><Icon name="chevron" size={13}/>{index === items.length - 1 ? <span aria-current="page">{item.label}</span> : <a href={item.href}>{item.label}</a>}</Fragment>
+      ))}
+    </nav>
+    <div class:list={[{ 'inner-hero-split': hasAside }]}>
+      <div>
+        {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+        <h1>{heading}</h1>
+        <p>{intro}</p>
+        {Astro.slots.has('actions') && <div class="inner-hero-actions"><slot name="actions"/></div>}
+      </div>
+      {hasAside && <div><slot name="aside"/></div>}
+    </div>
+  </div>
+</div>
+<style>
+  .inner-hero-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.75rem, 5vw, 5rem);
+  }
+  .inner-hero-actions:not(:empty) { margin-top: 1.4rem; }
+  @media (max-width: 760px) {
+    .inner-hero-split { grid-template-columns: 1fr; }
+  }
+</style>

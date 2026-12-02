@@ -1,0 +1,264 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/vehicles/audi",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/bmw",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/buick",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/cadillac",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/chrysler",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/daewoo",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/dodge",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/eagle",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/geo",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/gm",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/honda",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/hummer",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/hyundai",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/independent-porsche",
+      "destination": "/vehicles/porsche",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/infiniti",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/isuzu",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/kia",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/land-rover",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/lexus",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/lincoln",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/mazda",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/mercury",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/mini",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/mitsubishi",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/oldsmobile",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/plymouth",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/pontiac",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/saturn",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/scion",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/sprinter",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/subaru",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/suzuki",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/volkswagen",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/vehicles/volvo",
+      "destination": "/vehicles",
+      "permanent": true
+    },
+    {
+      "source": "/yorktown-automobile-repairs/4x4-service",
+      "destination": "/yorktown-automobile-repairs/drivetrain-service",
+      "permanent": true
+    },
+    {
+      "source": "/yorktown-automobile-repairs/aftermarket-additions",
+      "destination": "/yorktown-automobile-repairs/custom-street-rod-work-in-yorktown-in",
+      "permanent": true
+    },
+    {
+      "source": "/yorktown-automobile-repairs/alternator-repair-and-service-in-yorktown-in",
+      "destination": "/yorktown-automobile-repairs/electrical-system-service",
+      "permanent": true
+    },
+    {
+      "source": "/yorktown-automobile-repairs/axles-repair-and-service-in-yorktown-in",
+      "destination": "/yorktown-automobile-repairs/drivetrain-service",
+      "permanent": true
+    },
+    {
+      "source": "/yorktown-automobile-repairs/car-lights",
+      "destination": "/yorktown-automobile-repairs/electrical-system-service",
+      "permanent": true
+    },
+    {
+      "source": "/yorktown-automobile-repairs/carburetor",
+      "destination": "/yorktown-automobile-repairs/custom-street-rod-work-in-yorktown-in",
+      "permanent": true
+    },
+    {
+      "source": "/yorktown-automobile-repairs/clutch-repair",
+      "destination": "/yorktown-automobile-repairs/transmission",
+      "permanent": true
+    },
+    {
+      "source": "/yorktown-automobile-repairs/computer-diagnostics",
+      "destination": "/yorktown-automobile-repairs/check-engine-light",
+      "permanent": true
+    },
+    {
+      "source": "/yorktown-automobile-repairs/engine-filter-replacement",
+      "destination": "/yorktown-automobile-repairs/oil-change",
+      "permanent": true
+    },
+    {
+      "source": "/yorktown-automobile-repairs/engine-overhaul",
+      "destination": "/yorktown-automobile-repairs/engine-diagnostics",
+      "permanent": true
+    },
+    {
+      "source": "/yorktown-automobile-repairs/shocks-and-struts",
+      "destination": "/yorktown-automobile-repairs/suspension-service-in-yorktown-in",
+      "permanent": true
+    },
+    {
+      "source": "/yorktown-automobile-repairs/speedometer",
+      "destination": "/yorktown-automobile-repairs/electrical-system-service",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "markssc.com"
+        }
+      ],
+      "destination": "https://www.markssc.com/:path*",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/:path*",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ]
+}

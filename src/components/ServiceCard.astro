@@ -1,0 +1,10 @@
+---
+import { serviceHref } from '../data/services.mjs';
+import Icon from './Icon.astro';
+const { service, description } = Astro.props;
+---
+<a href={serviceHref(service.slug)} class="service-card">
+  <span class="service-icon"><Icon name={service.icon} size={26}/></span>
+  <div><h3>{service.name}</h3>{description && <p>{description}</p>}</div>
+  <Icon name="chevron" size={16}/>
+</a>

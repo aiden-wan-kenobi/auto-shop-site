@@ -1,0 +1,20 @@
+---
+import { serviceHref } from '../data/services.mjs';
+import Icon from './Icon.astro';
+const { expandFirst = true } = Astro.props;
+
+const symptoms = [
+  { id: 'light', label: 'A dash light came on', icon: 'engine', title: 'Start with diagnostics.', copy: 'Tell us which light came on, whether it’s flashing, and what the vehicle was doing at the time.', link: 'Warning light diagnostics', slug: 'check-engine-light' },
+  { id: 'noise', label: 'I hear a squeal or grinding', icon: 'brake', title: 'Pay attention to when it happens.', copy: 'If the sound changes when you press the brake pedal, a brake inspection is a good first step.', link: 'Brake inspection & repair', slug: 'brake-repair-and-service-in-yorktown-in' },
+  { id: 'handling', label: 'It pulls or rides rough', icon: 'wheel', title: 'Let’s check the way it rides.', copy: 'Tell us when you feel it and if you’ve hit a pothole or noticed uneven tire wear.', link: 'Steering & suspension service', slug: 'suspension-service-in-yorktown-in' },
+  { id: 'maintenance', label: 'I’m due for maintenance', icon: 'oil', title: 'Get ahead of the next service.', copy: 'Bring your mileage and service history. We can help you work out what’s due for your car.', link: 'Oil changes & maintenance', slug: 'oil-change' },
+];
+---
+<div class="symptoms">
+  {symptoms.map(({ id, label, icon, title, copy, link, slug }, i) => (
+    <details id={'symptom-' + id} name="service-finder" open={expandFirst && i === 0}>
+      <summary><span><Icon name={icon} size={21}/>{label}</span><Icon name="plus" size={17}/></summary>
+      <div class="symptom-content"><h3>{title}</h3><p>{copy}</p><a class="text-link" href={serviceHref(slug)}>{link}<Icon name="chevron" size={15}/></a></div>
+    </details>
+  ))}
+</div>

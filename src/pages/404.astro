@@ -1,0 +1,11 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { servicesPath } from '../data/business.mjs';
+---
+<Layout title="Page Not Found | Mark’s Service Center" description="Find auto repair services or get back to the Mark’s Service Center homepage." noindex>
+  <section class="section"><div class="shell prose">
+    <h1 style="font-size:clamp(3rem,8vw,6rem)">Page not found</h1>
+    <p>Here are two places to pick up where you left off.</p>
+    <div class="actions"><a class="button primary" href="/">Visit the homepage</a><a class="button outline" href={servicesPath}>Browse repair services</a></div>
+  </div></section>
+</Layout>

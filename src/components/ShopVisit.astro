@@ -1,0 +1,16 @@
+---
+import { business } from '../data/business.mjs';
+import Icon from './Icon.astro';
+---
+<div class="visit-grid">
+  <div class="visit-info">
+    <span class="eyebrow">Find the shop</span>
+    <h2>See you on <br/>Kilgore Avenue.</h2>
+    <address><Icon name="pin" size={21}/><span>{business.street}<br/>{business.city}</span></address>
+    <p><Icon name="clock" size={21}/><span>{business.hours}<br/><span class="weekend-hours">Closed Saturday and Sunday</span></span></p>
+    <a class="button outline" href={business.directions}><Icon name="pin" size={19}/>Get directions</a>
+  </div>
+  <figure class="visit-photo">
+    <img src="/images/shop-exterior.webp" alt="Mark’s Service Center storefront on West Kilgore Avenue" width="588" height="337" loading="lazy"/>
+  </figure>
+</div>

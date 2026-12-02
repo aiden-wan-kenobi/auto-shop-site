@@ -1,0 +1,9 @@
+---
+import { business } from '../data/business.mjs';
+import Icon from './Icon.astro';
+const { dark = false, label = 'Book online' } = Astro.props;
+---
+<div class="actions">
+  <a class="button primary" href={business.booking}><Icon name="calendar" size={20}/>{label}</a>
+  <a class:list={['button', 'outline', { onDark: dark }]} href={business.tel}><Icon name="phone" size={18}/>{business.phone}</a>
+</div>
