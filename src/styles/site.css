@@ -89,6 +89,7 @@ address{font-style:normal}
 .symptoms summary,.faq summary{cursor:pointer;list-style:none}
 .symptoms summary::-webkit-details-marker,.faq summary::-webkit-details-marker,.mobile-menu summary::-webkit-details-marker{display:none}
 .symptoms summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem;color:white;font-weight:700}
+.symptoms summary:focus-visible{outline-offset:-4px;outline-color:white}
 .symptoms summary:hover,.symptoms details[open] summary{background:#1c4271}
 .symptoms summary span{display:flex;align-items:center;gap:.75rem}
 .symptoms details[open] summary>svg{transform:rotate(45deg)}
@@ -112,6 +113,7 @@ address{font-style:normal}
 .visit-info{padding:clamp(1.8rem,4.2vw,4rem)}
 .visit-info address,.visit-info p{display:flex;align-items:start;gap:.65rem;margin-top:.8rem;color:var(--deep)}
 .weekend-hours{font-size:.9375rem;color:var(--gray)}
+.visit-info p span{text-wrap:balance}
 .visit-info svg{margin-top:.15rem}
 .visit-info h2{margin-bottom:1.25rem}
 .visit-info .button{margin-top:1.4rem}
@@ -201,7 +203,6 @@ address{font-style:normal}
   .section-heading{align-items:start;flex-direction:column;margin-bottom:1.25rem}
   .split,.review-layout,.visit-grid,.content-grid{grid-template-columns:1fr;gap:1.55rem}
   .visit-grid{gap:0}
-  .visit-info h2 br{display:none}
   .mobile-actions{position:fixed;z-index:5;bottom:0;left:0;right:0;display:grid;grid-template-columns:1fr 1fr;background:var(--deep);padding-bottom:env(safe-area-inset-bottom,0);box-shadow:0 -3px 14px #101f3330}
   .mobile-actions a{display:flex;align-items:center;justify-content:center;gap:.55rem;min-height:3.3rem;color:white;text-decoration:none;font-size:.9375rem;font-weight:700}
   .mobile-actions a:last-child{background:var(--red)}

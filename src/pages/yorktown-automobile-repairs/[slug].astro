@@ -5,7 +5,7 @@ import Actions from '../../components/Actions.astro';
 import Icon from '../../components/Icon.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
 import { breadcrumbs, servicesPath } from '../../data/business.mjs';
-import { categories, services, serviceHref } from '../../data/services.mjs';
+import { bySlug, categories, services, serviceHref } from '../../data/services.mjs';
 
 export function getStaticPaths() {
   return services.map(service => ({ params: { slug: service.slug }, props: { service } }));
@@ -16,9 +16,13 @@ const items = [
   { label: 'Auto repair services', href: servicesPath },
   { label: service.title, href: serviceHref(service.slug) },
 ];
-const related = services.filter(item => item.category === service.category && item.slug !== service.slug).slice(0,3);
+const related = service.related.map((slug: string) => {
+  const item = bySlug.get(slug);
+  if (!item) throw new Error(`Unknown related service: ${slug}`);
+  return item;
+});
 ---
-<Layout title={service.title + ' in Yorktown, IN | Mark’s Service Center'} description={service.intro} schema={breadcrumbs(items)}>
+<Layout title={service.title + ' in Yorktown, IN | Mark’s Service Center'} description={service.description ?? service.intro} schema={breadcrumbs(items)}>
   <PageHeader heading={service.title + ' in Yorktown, IN'} intro={service.intro} items={items} eyebrow={category.name}/>
   <section class="section">
     <div class="shell content-grid">
@@ -31,7 +35,7 @@ const related = services.filter(item => item.category === service.category && it
       </div>
       <aside class="cta-card">
         <h2>Schedule a visit</h2>
-        <p>Bring your year, make, model, and any recent changes you’ve noticed. Call if you’d like to discuss the symptoms first.</p>
+        <p>Have your vehicle’s year, make and model handy. {service.bookingTip ?? 'Call to discuss any recent changes you’ve noticed before you book.'}</p>
         <Actions/>
         <a class="text-link cta-detail-link" href="/appointments">What to have handy when you book</a>
       </aside>

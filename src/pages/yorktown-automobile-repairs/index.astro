@@ -13,9 +13,9 @@ const departments = categories.map((category, index) => ({
   services: services.filter(service => service.category === index),
 }));
 ---
-<Layout title="Auto Repair Services in Yorktown, IN | Mark’s Service Center" description="Explore oil changes, brakes, diagnostics, tires, A/C, alignment, and fleet service at Mark’s Service Center in Yorktown, IN." schema={breadcrumbs(items)}>
+<Layout title="Auto Repair Services in Yorktown, IN | Mark’s Service Center" description="Find oil changes, brake repair, suspension service, radiator repair and diagnostics at Mark’s Service Center in Yorktown, IN, west of Muncie." schema={breadcrumbs(items)}>
   <div class="service-desk finder-section">
-    <PageHeader heading="Auto repair services in Yorktown, IN" intro="Find the service you need, or start with what you’re noticing behind the wheel." items={items}>
+    <PageHeader heading="Auto repair services in Yorktown, IN" intro="Choose what you’ve noticed for a starting point, or browse the full menu if you know what you need." items={items}>
       <a slot="actions" class="button outline onDark" href="#service-menu">Browse the service menu</a>
       <section slot="aside" class="desk-finder" aria-labelledby="symptom-heading">
         <h2 id="symptom-heading">What’s your car doing?</h2>
@@ -56,7 +56,7 @@ const departments = categories.map((category, index) => ({
     <div class="shell next-visit-inner">
       <div>
         <h2>Ready to bring it in?</h2>
-        <p>Have your mileage handy and tell us what you’ve noticed. If you’d rather talk it through, give us a call.</p>
+        <p>Our shop is in Yorktown, west of Muncie. <a href="/directions">See hours and directions</a> before you leave.</p>
         <a class="text-link" href="/appointments">What to have handy when you book</a>
       </div>
       <Actions label="Book an appointment"/>
