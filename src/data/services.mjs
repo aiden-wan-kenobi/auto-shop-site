@@ -8,6 +8,9 @@ export const categories = [
 export const services = [
   {
     slug: 'oil-change', name: 'Oil changes & maintenance', title: 'Oil Change', category: 0, icon: 'oil',
+    description: 'Schedule an oil and filter change in Yorktown, IN. We check for visible leaks and help you plan your next service based on mileage and driving habits.',
+    bookingTip: 'Share your mileage and the date of your last oil change, if known. Mention any oil-life reminder.',
+    related: ['cooling-system', 'vehicle-inspection', 'transmission'],
     summary: 'Oil and filter replacement, leak checks, and service intervals.',
     intro: 'Keep everyday wear in check with an oil and filter change using the specification for your vehicle. We can help you plan the other maintenance your car is due for at the same visit.',
     includes: ['Engine oil and filter replacement', 'Oil level and visible leak checks', 'Maintenance intervals based on your vehicle and how you drive'],
@@ -16,6 +19,9 @@ export const services = [
   },
   {
     slug: 'brake-repair-and-service-in-yorktown-in', name: 'Brake repair', title: 'Brake Repair', category: 1, icon: 'brake',
+    description: 'Book a brake inspection in Yorktown, IN for squealing, a pulsing pedal or an ABS light. We check pads, rotors, calipers and hoses.',
+    bookingTip: 'Describe how the pedal feels and whether the noise starts when you brake or continues after you release it.',
+    related: ['wheel-service-and-repair', 'suspension-service-in-yorktown-in', 'wheel-alignment-service-in-yorktown-in'],
     summary: 'Pads, rotors, brake noise, and ABS warnings.',
     intro: 'From a squeal at low speed to a pedal that pulses on the highway, brake symptoms tell us where to start. We inspect the system and explain which parts need attention and why.',
     includes: ['Pad and rotor condition and wear', 'Calipers, brake hoses, and fluid leaks', 'Brake warning and ABS diagnosis'],
@@ -24,6 +30,9 @@ export const services = [
   },
   {
     slug: 'check-engine-light', name: 'Check-engine light', title: 'Check-Engine Light Diagnostics', category: 2, icon: 'engine',
+    description: 'Get check engine light diagnostics in Yorktown, IN. We review trouble codes, test for the cause and explain repair options.',
+    bookingTip: 'Tell us whether the light is steady or flashing and what the engine was doing when it came on.',
+    related: ['electrical-system-service', 'engine-diagnostics', 'exhaust-system-service'],
     summary: 'Trouble codes, misfires, and warning lights.',
     intro: 'A trouble code tells us where the vehicle detected a problem. We use it alongside testing and your description of what happened to narrow down the cause.',
     includes: ['Trouble codes and freeze-frame data', 'Checks for misfires, air leaks, or sensor and wiring faults', 'Findings and repair options before work begins'],
@@ -32,6 +41,9 @@ export const services = [
   },
   {
     slug: 'suspension-service-in-yorktown-in', name: 'Steering & suspension', title: 'Steering & Suspension Repair', category: 1, icon: 'wheel',
+    description: 'Schedule steering and suspension repair in Yorktown, IN. We inspect shocks, struts, steering parts and tire wear for changes in ride or handling.',
+    bookingTip: 'Tell us if you feel the change on turns, over bumps or on a straight road. Mention any recent pothole impact.',
+    related: ['wheel-alignment-service-in-yorktown-in', 'wheel-service-and-repair', 'brake-repair-and-service-in-yorktown-in'],
     summary: 'Loose steering, clunks, shocks, and struts.',
     intro: 'If your car wanders, clunks over bumps, or wears its tires unevenly, we can inspect the steering and suspension and identify what has changed.',
     includes: ['Shocks, struts, and mounting points', 'Tie rods, ball joints, control arms, and bushings', 'Steering play, ride height, and tire wear'],
@@ -40,6 +52,7 @@ export const services = [
   },
   {
     slug: 'heating-and-air-conditioning-service-in-yorktown-in', name: 'Heating & A/C', title: 'Car A/C & Heating Repair', category: 2, icon: 'snow',
+    related: ['electrical-system-service', 'cooling-system', 'vehicle-inspection'],
     summary: 'Weak airflow, warm A/C, and heating issues.',
     intro: 'Weak airflow and warm air from the vents can have different causes. We check how the climate system is working so the repair addresses the problem you’re feeling.',
     includes: ['A/C performance and leak checks', 'Blower operation and cabin airflow', 'Heat output and temperature-control diagnosis'],
@@ -48,6 +61,7 @@ export const services = [
   },
   {
     slug: 'fleet-service', name: 'Fleet service', title: 'Fleet Maintenance & Repair', category: 3, icon: 'truck',
+    related: ['oil-change', 'vehicle-inspection', 'diesel-repair-and-service'],
     summary: 'Preventive maintenance and repair for work vehicles.',
     intro: 'Keep your work vehicles on the road with a maintenance plan based on their mileage, schedules, and the work they do. Call to discuss vehicle types and service needs.',
     includes: ['Preventive maintenance and fluid services', 'Brakes, tires, and steering checks', 'Electrical and engine diagnostics'],
@@ -56,6 +70,7 @@ export const services = [
   },
   {
     slug: 'wheel-alignment-service-in-yorktown-in', name: 'Wheel alignment', title: 'Wheel Alignment', category: 1, icon: 'wheel',
+    related: ['suspension-service-in-yorktown-in', 'wheel-service-and-repair', 'brake-repair-and-service-in-yorktown-in'],
     summary: 'Pulling, crooked steering wheels, and uneven tire wear.',
     intro: 'An alignment sets wheel angles to help your vehicle track properly and reduce irregular tire wear. We check for conditions that could keep the adjustment from holding.',
     includes: ['Tire wear and steering wheel position', 'Alignment measurements and applicable adjustments', 'Steering and suspension checks if readings are off'],
@@ -64,6 +79,7 @@ export const services = [
   },
   {
     slug: 'wheel-service-and-repair', name: 'Tires & wheels', title: 'Tire & Wheel Service', category: 1, icon: 'wheel',
+    related: ['wheel-alignment-service-in-yorktown-in', 'suspension-service-in-yorktown-in', 'brake-repair-and-service-in-yorktown-in'],
     summary: 'Tire sales, mounting, balancing, and pressure loss.',
     intro: 'We help with tire replacement, mounting, balancing, and wheel concerns. Bring us the symptoms you’re noticing, whether that’s recurring pressure loss or a vibration on the highway.',
     includes: ['Tire sales, mounting, and balancing', 'Inspection for punctures or uneven wear', 'Tire pressure and wheel condition checks'],
@@ -72,6 +88,7 @@ export const services = [
   },
   {
     slug: 'electrical-system-service', name: 'Electrical, starters & alternators', title: 'Auto Electrical Repair', category: 2, icon: 'wrench',
+    related: ['check-engine-light', 'engine-diagnostics', 'hybrid-repair'],
     summary: 'Dead batteries, slow starts, and charging issues.',
     intro: 'Starting and charging issues can feel alike from the driver’s seat. We test the system to distinguish battery, starter, alternator, connection, and wiring problems.',
     includes: ['Battery, starter, and alternator tests', 'Voltage drop and connection checks', 'Electrical fault diagnosis for circuits and accessories'],
@@ -80,6 +97,7 @@ export const services = [
   },
   {
     slug: 'engine-diagnostics', name: 'Engine diagnostics & repair', title: 'Engine Diagnostics & Repair', category: 2, icon: 'engine',
+    related: ['check-engine-light', 'fuel-system-service', 'cooling-system'],
     summary: 'Rough idling, stalling, unusual noise, and power loss.',
     intro: 'A rough idle, power loss, or unusual engine noise can come from several systems. We investigate when it happens and test likely causes before discussing repair options.',
     includes: ['Driveability and misfire diagnosis', 'Fuel, ignition, and air intake checks', 'Assessment of mechanical engine concerns'],
@@ -87,13 +105,17 @@ export const services = [
   },
   {
     slug: 'transmission', name: 'Transmission & clutch', title: 'Transmission & Clutch Service', category: 2, icon: 'wrench',
+    related: ['drivetrain-service', 'vehicle-inspection', 'fleet-service'],
     summary: 'Slipping, rough shifts, and clutch problems.',
     intro: 'If shifting feels different, we can assess the symptoms and help you decide whether the vehicle needs maintenance, further diagnosis, or repair.',
     includes: ['Shift quality and engagement diagnosis', 'Fluid and leak inspection where applicable', 'Clutch operation checks on manual vehicles'],
     signs: 'Delayed engagement, slipping, harsh shifts, shudder, or difficulty selecting a gear. Tell us whether it happens cold, hot, or under acceleration.',
   },
   {
-    slug: 'cooling-system', name: 'Cooling system', title: 'Cooling System & Radiator Repair', category: 2, icon: 'engine',
+    slug: 'cooling-system', name: 'Cooling system & radiator', title: 'Cooling System & Radiator Repair', category: 2, icon: 'engine',
+    description: 'Call for radiator repair and cooling system service in Yorktown, IN. We check for coolant leaks and inspect the radiator, hoses, water pump and fan.',
+    bookingTip: 'Call with the temperature gauge reading if known, when it changed and whether you noticed steam or a leak.',
+    related: ['engine-diagnostics', 'heating-and-air-conditioning-service-in-yorktown-in', 'oil-change'],
     summary: 'Overheating, coolant leaks, and radiator issues.',
     intro: 'We assess overheating, coolant loss, and other temperature problems to find where the cooling system needs attention.',
     includes: ['Coolant leak and pressure checks', 'Radiator, hoses, thermostat, and water pump inspection', 'Cooling fan operation'],
@@ -101,6 +123,7 @@ export const services = [
   },
   {
     slug: 'timing-belt-replacement', name: 'Timing belt replacement', title: 'Timing Belt Replacement', category: 0, icon: 'wrench',
+    related: ['oil-change', 'engine-diagnostics', 'tune-up'],
     summary: 'Scheduled belt, tensioner, and related component replacement.',
     intro: 'On an engine with a timing belt, replacement is normally scheduled by mileage or age. We can look up the interval for your specific vehicle and review what belongs in the job.',
     includes: ['Vehicle-specific service interval review', 'Timing belt, tensioner, and related component assessment', 'Discussion of water pump replacement where it shares access'],
@@ -108,6 +131,7 @@ export const services = [
   },
   {
     slug: 'tune-up', name: 'Tune-ups', title: 'Engine Tune-Ups', category: 0, icon: 'engine',
+    related: ['check-engine-light', 'fuel-system-service', 'engine-diagnostics'],
     summary: 'Spark plugs, ignition checks, and scheduled engine maintenance.',
     intro: 'A tune-up starts with what your engine actually needs. We look at the maintenance schedule and service history and discuss symptoms that may need separate diagnosis.',
     includes: ['Scheduled spark plug replacement', 'Ignition and filter checks', 'Review of due maintenance items'],
@@ -115,6 +139,7 @@ export const services = [
   },
   {
     slug: 'pre-purchase-inspection', name: 'Pre-purchase inspections', title: 'Pre-Purchase Vehicle Inspection', category: 0, icon: 'check',
+    related: ['vehicle-inspection', 'brake-repair-and-service-in-yorktown-in', 'wheel-service-and-repair'],
     summary: 'An independent condition check before buying a used car.',
     intro: 'Get a mechanic’s assessment before you buy a used car. We review accessible systems and share items you can factor into your purchase and maintenance budget.',
     includes: ['Tires, brakes, steering, and suspension checks', 'Visible leaks and general underhood condition', 'Warning lights and observed driveability concerns'],
@@ -122,6 +147,7 @@ export const services = [
   },
   {
     slug: 'vehicle-inspection', name: 'Vehicle inspections', title: 'Vehicle Condition Inspection', category: 0, icon: 'check',
+    related: ['pre-purchase-inspection', 'oil-change', 'brake-repair-and-service-in-yorktown-in'],
     summary: 'A look at wear items, fluid levels, and maintenance priorities.',
     intro: 'Know the condition of your vehicle before a trip, after buying used, or when planning repairs. Tell us what prompted the visit so we can focus on the right concerns.',
     includes: ['Condition of visible wear items', 'Brake, tire, lighting, and fluid checks', 'Discussion of maintenance priorities'],
@@ -129,6 +155,7 @@ export const services = [
   },
   {
     slug: 'diesel-repair-and-service', name: 'Diesel service', title: 'Diesel Repair & Service', category: 3, icon: 'truck',
+    related: ['fleet-service', 'fuel-system-service', 'cooling-system'],
     summary: 'Maintenance, hard starts, and diesel driveability concerns.',
     intro: 'We help with diesel maintenance and diagnosis. Call with your model, engine, and symptoms so we can confirm which service fits your vehicle.',
     includes: ['Diesel maintenance and filter services', 'Starting and driveability diagnosis', 'Cooling, fuel, and related system checks'],
@@ -136,6 +163,7 @@ export const services = [
   },
   {
     slug: 'drivetrain-service', name: 'Drivetrain & 4×4', title: 'Drivetrain & 4×4 Service', category: 3, icon: 'truck',
+    related: ['transmission', 'wheel-service-and-repair', 'suspension-service-in-yorktown-in'],
     summary: 'Axles, driveshafts, differentials, and transfer cases.',
     intro: 'Clicks on turns, vibration under load, and trouble engaging four-wheel drive each point to different parts of the drivetrain. We check what changes with speed, load, and steering angle.',
     includes: ['Axles and CV joint checks', 'Driveshaft and differential assessment', 'Transfer case and four-wheel-drive diagnosis'],
@@ -143,6 +171,7 @@ export const services = [
   },
   {
     slug: 'exhaust-system-service', name: 'Exhaust service', title: 'Exhaust System Repair', category: 2, icon: 'wrench',
+    related: ['engine-diagnostics', 'check-engine-light', 'fuel-system-service'],
     summary: 'Exhaust leaks, rattles, and damaged pipes.',
     intro: 'Changes in exhaust noise or odor can come from a leak, a loose part, or a damaged component. We inspect the affected area and discuss repair options with you.',
     includes: ['Exhaust leaks and damaged pipes', 'Mufflers, hangers, and heat shields', 'Diagnosis of exhaust-related warning codes'],
@@ -150,6 +179,7 @@ export const services = [
   },
   {
     slug: 'fuel-system-service', name: 'Fuel system service', title: 'Fuel System Diagnosis & Repair', category: 2, icon: 'engine',
+    related: ['engine-diagnostics', 'check-engine-light', 'tune-up'],
     summary: 'Hesitation, fuel delivery, and injector diagnosis.',
     intro: 'When the engine hesitates or struggles to start, fuel delivery is one part of the diagnosis. We look at how the fuel system behaves under the conditions you describe.',
     includes: ['Fuel pressure and delivery checks', 'Injector and fuel system diagnosis', 'Inspection for suspected leaks'],
@@ -157,6 +187,7 @@ export const services = [
   },
   {
     slug: 'hybrid-repair', name: 'Hybrid service', title: 'Hybrid Vehicle Service', category: 3, icon: 'wrench',
+    related: ['electrical-system-service', 'oil-change', 'brake-repair-and-service-in-yorktown-in'],
     summary: 'Mechanical maintenance for hybrid vehicles.',
     intro: 'Hybrid vehicles still need routine mechanical maintenance. Tell us your make, model, and dashboard message when you call so we can verify the scope of your visit.',
     includes: ['Routine oil and filter maintenance where applicable', 'Brake, tire, and suspension service', 'Initial assessment of symptoms and service needs'],
@@ -164,6 +195,7 @@ export const services = [
   },
   {
     slug: 'custom-street-rod-work-in-yorktown-in', name: 'Street rods & specialty work', title: 'Street Rod & Specialty Service', category: 3, icon: 'wrench',
+    related: ['brake-repair-and-service-in-yorktown-in', 'suspension-service-in-yorktown-in', 'electrical-system-service'],
     summary: 'Classic cars, modified vehicles, and custom work.',
     intro: 'Older and modified vehicles often need an individual conversation before work begins. Call us with your setup, recent changes, and what you want to accomplish.',
     includes: ['Evaluation of custom and classic vehicle concerns', 'Carburetor and older-engine driveability discussions', 'Review of modification plans and parts availability'],
@@ -171,6 +203,7 @@ export const services = [
   },
   {
     slug: 'auto-glass-replacement', name: 'Auto glass inquiries', title: 'Auto Glass Replacement Inquiries', category: 3, icon: 'wrench',
+    related: ['vehicle-inspection', 'pre-purchase-inspection', 'wheel-service-and-repair'],
     summary: 'Call to discuss options for damaged windshields and windows.',
     intro: 'Have damaged glass? Call with the year, make, model, and the glass that was damaged so we can confirm available options before you schedule.',
     includes: ['Identification of the affected windshield or window', 'Discussion of glass availability', 'Review of camera or sensor equipment that may affect the job'],

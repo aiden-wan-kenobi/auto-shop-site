@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { business, origin } from '../src/data/business.mjs';
+import { business, origin, servicesPath, shopSchema } from '../src/data/business.mjs';
 
 const root = new URL('../', import.meta.url);
 const dist = new URL('dist/', root);
@@ -34,6 +34,10 @@ for (const canonical of sitemap) {
   const description = html.match(/name="description" content="([^"]+)"/)?.[1];
   assert.ok(title && !titles.has(title), 'Missing or duplicate title on ' + route);
   assert.ok(description && !descriptions.has(description), 'Missing or duplicate description on ' + route);
+  assert.ok(!html.includes('content="noindex'), 'Blocked sitemap page: ' + route);
+  for (const [key, value] of Object.entries({ title, description, url: canonical })) {
+    assert.ok(html.includes(`property="og:${key}" content="${value}"`), 'Wrong social ' + key + ' on ' + route);
+  }
   titles.add(title);
   descriptions.add(description);
 
@@ -43,11 +47,40 @@ for (const canonical of sitemap) {
   for (const [, fragment] of html.matchAll(/href="#([^"]+)"/g)) {
     assert.ok(html.includes(`id="${fragment}"`), route + ' links to missing #' + fragment);
   }
+  for (const [, target, fragment] of html.matchAll(/href="(\/[^"#]+)#([^"]+)"/g)) {
+    assert.ok(read(pageFile(target)).includes(`id="${fragment}"`), route + ' links to missing ' + target + '#' + fragment);
+  }
   const scripts = [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)];
   assert.equal(scripts.length, 1, 'Missing structured data on ' + route);
   const schema = JSON.parse(scripts[0][1]);
   assert.ok(schema['@context'] && (schema['@type'] || schema['@graph']), 'Invalid JSON-LD on ' + route);
+  const shops = (schema['@graph'] ?? [schema]).filter(node => node['@type'] === 'AutoRepair');
+  assert.deepEqual(shops, ['/', '/contact'].includes(route) ? [shopSchema] : [], 'Unexpected shop data on ' + route);
 }
+
+const hub = read(pageFile(servicesPath));
+const priority = {
+  'oil-change': 'vehicle-inspection',
+  'brake-repair-and-service-in-yorktown-in': 'wheel-service-and-repair',
+  'suspension-service-in-yorktown-in': 'wheel-alignment-service-in-yorktown-in',
+  'check-engine-light': 'engine-diagnostics',
+  'cooling-system': 'engine-diagnostics',
+};
+for (const [slug, related] of Object.entries(priority)) {
+  const route = servicesPath + '/' + slug;
+  const page = read(pageFile(route));
+  const description = page.match(/name="description" content="([^"]+)"/)[1];
+  assert.ok(description.length <= 160 && description.includes('Yorktown, IN'), 'Check service description on ' + route);
+  assert.ok(hub.includes(`class="text-link" href="${route}"`), 'Missing finder link to ' + route);
+  assert.ok(page.includes(`href="${servicesPath}/${related}"`), 'Missing related service on ' + route);
+}
+const directions = read('directions.html').match(/<div class="visit-grid">[\s\S]*?<\/figure>/)?.[0];
+assert.ok(directions, 'Missing shop visit section');
+for (const value of [business.street, business.city, business.hours, 'Muncie', 'shop-exterior.webp',
+  `href="${business.directions.replaceAll('&', '&amp;')}"`, `href="${servicesPath}"`]) {
+  assert.ok(directions.includes(value), 'Missing visit information: ' + value);
+}
+assert.ok(read('leave-a-review.html').includes(`href="${business.maps}"`), 'Missing Google review destination');
 
 const config = JSON.parse(readFileSync(new URL('vercel.json', root), 'utf8'));
 assert.equal(config.cleanUrls, true);

@@ -17,7 +17,7 @@ export const pages = [
   {
     slug: 'directions', label: 'Directions', title: 'Directions to Mark’s Service Center in Yorktown, IN',
     heading: 'Get directions to Mark’s',
-    intro: 'Find us at 6500 W Kilgore Ave in Yorktown, Indiana, west of Muncie.',
+    intro: 'Coming from Muncie? Our only shop is at 6500 W Kilgore Ave in Yorktown, Indiana. Check our hours and open the map for directions from your starting point.',
   },
   {
     slug: 'specials', label: 'Specials', title: 'Auto Repair Specials in Yorktown, IN | Mark’s Service Center',
