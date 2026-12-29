@@ -20,7 +20,11 @@ for (const file of files) {
 }
 
 const robots = read('robots.txt');
-assert.ok(robots.includes('Sitemap: ' + origin + '/sitemap.xml'), 'Missing canonical sitemap in robots.txt');
+assert.deepEqual(
+  robots.split(/\r?\n/).filter(Boolean),
+  ['User-agent: *', 'Allow: /', 'Sitemap: ' + origin + '/sitemap.xml'],
+  'robots.txt must allow all crawlers and list only the canonical sitemap',
+);
 const sitemap = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
 const expected = files.filter(file => file !== '404.html').map(file => origin + routeForFile(file));
 assert.deepEqual(sitemap.toSorted(), expected.toSorted(), 'Sitemap must list every indexable page once');
