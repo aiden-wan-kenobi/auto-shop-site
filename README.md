@@ -4,7 +4,7 @@ Static Astro website for Mark’s Service Center in Yorktown, Indiana. The build
 
 ## Run locally
 
-Use Node.js 22.12 or later in the 22.x release line.
+Use Node.js 22.23.4 or later in the 22.x release line.
 
 ```sh
 npm ci
@@ -12,7 +12,7 @@ npm run dev
 npm run verify
 ```
 
-The verification command builds the static site and checks the sitemap, titles, descriptions, canonical URLs, structured data, links, page assets, booking links, and legacy redirects.
+The verification command builds the static site and checks robots.txt, the sitemap, titles, descriptions, canonical URLs, structured data, links, page assets, booking links, and legacy redirects.
 
 ## Search and URL migration
 
