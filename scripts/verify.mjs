@@ -14,6 +14,11 @@ const files = readdirSync(dist, { recursive: true, withFileTypes: true })
   .filter(entry => entry.isFile() && entry.name.endsWith('.html'))
   .map(entry => path.relative(fileURLToPath(dist), path.join(entry.parentPath, entry.name)));
 
+for (const file of files) {
+  const html = read(file);
+  assert.equal(html.split('googletagmanager.com/gtm.js?id=GTM-KLQWVZJ7').length - 1, 1, 'Expected one Google tag on ' + file);
+}
+
 const robots = read('robots.txt');
 assert.ok(robots.includes('Sitemap: ' + origin + '/sitemap.xml'), 'Missing canonical sitemap in robots.txt');
 const sitemap = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);

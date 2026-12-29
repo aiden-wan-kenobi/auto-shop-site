@@ -35,3 +35,11 @@ Contact and scheduling use direct phone and AutoLeap links. The review page link
 2. On the preview deployment, test the booking handoff, phone links, important legacy redirects, and the 404. Browser QA used the local Astro server, while `npm run verify` checks the generated output and redirect definitions. The edge responses require a Vercel preview to verify.
 3. At cutover, attach `www.markssc.com` and `markssc.com`. Verify apex and HTTP URLs redirect to the live HTTPS www URLs, and confirm any existing Search Console property verification is still in place.
 4. Submit `https://www.markssc.com/sitemap.xml` in the existing Search Console property. Inspect the homepage, services, reviews, and specials, and compare mobile versus desktop clicks against the export baseline.
+
+## Analytics
+
+Only https://www.markssc.com loads GTM-KLQWVZJ7. Its published Google tag handles page views and currently sends to GA4 stream G-XVZP36JW4M. Avoid adding a second GA4 configuration or duplicate click triggers.
+
+The site sends phone_click, booking_click, directions_click and google_listing_click. These measure clicks to call, open AutoLeap, start directions or open the Google listing. Completed calls, bookings and reviews require separate confirmation from the destination. GA4's automatic outbound click event may also appear for the same interaction.
+
+Register cta_location as an event-scoped custom dimension to compare header, mobile_menu, mobile_bar, content and footer. Use the built-in page path to identify the originating service page. Check Realtime after deployment and mark booking_click and phone_click as key events if measuring contact intent.
