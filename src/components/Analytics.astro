@@ -1,0 +1,36 @@
+---
+import { business, origin } from '../data/business.mjs';
+
+const actions = {
+  [business.tel]: 'phone_click',
+  [business.booking]: 'booking_click',
+  [business.directions]: 'directions_click',
+  [business.maps]: 'google_listing_click',
+};
+---
+<script define:vars={{ origin, actions }}>
+  // The published container configures GA4 and sends the initial page view.
+  if (location.origin === origin) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KLQWVZJ7';
+    document.head.append(tag);
+
+    document.addEventListener('click', (event) => {
+      const link = event.target.closest('a[href]');
+      const action = link && actions[link.href];
+      if (!action) return;
+
+      const placement = link.closest('.mobile-actions') ? 'mobile_bar'
+        : link.closest('.mobile-menu') ? 'mobile_menu'
+        : link.closest('.site-header, .topbar') ? 'header'
+        : link.closest('.site-footer') ? 'footer'
+        : 'content';
+      window.gtag('event', action, { cta_location: placement });
+    });
+  }
+</script>
