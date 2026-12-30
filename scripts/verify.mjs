@@ -67,6 +67,11 @@ for (const canonical of sitemap) {
   assert.equal(scripts.length, 1, 'Missing structured data on ' + route);
   const schema = JSON.parse(scripts[0][1]);
   assert.ok(schema['@context'] && (schema['@type'] || schema['@graph']), 'Invalid JSON-LD on ' + route);
+  if (route.startsWith(servicesPath + '/')) {
+    const service = schema['@graph']?.find(node => node['@type'] === 'Service');
+    assert.equal(service?.url, canonical, 'Missing or incorrect service URL on ' + route);
+    assert.equal(service.provider['@id'], shopSchema['@id']);
+  }
   const shops = (schema['@graph'] ?? [schema]).filter(node => node['@type'] === 'AutoRepair');
   assert.deepEqual(shops, ['/', '/contact'].includes(route) ? [shopSchema] : [], 'Unexpected shop data on ' + route);
 }
