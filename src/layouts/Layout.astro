@@ -1,4 +1,5 @@
 ---
+import Booking from '../components/Booking.astro';
 import Analytics from '../components/Analytics.astro';
 import '../styles/site.css';
 import { business, origin, servicesPath } from '../data/business.mjs';
@@ -87,7 +88,8 @@ const active = (href: string) => path === href || path.startsWith(href + '/');
           <h2>Visit the shop</h2>
           <address><a href="/directions">{business.street}<br/>{business.city}</a></address>
           <p>{business.hours}</p>
-          <a href={business.tel}>{business.phone}</a>
+          <a href={business.tel}>{business.phone}</a><br/>
+          <a href={business.booking}>Book online</a>
         </div>
         <div>
           <h2>Explore</h2>
@@ -104,5 +106,6 @@ const active = (href: string) => path === href || path.startsWith(href + '/');
       <a href={business.tel}><Icon name="phone" size={19}/>Call the shop</a>
       <a href={business.booking}><Icon name="calendar" size={20}/>Book online</a>
     </nav>
+    <Booking/>
   </body>
 </html>

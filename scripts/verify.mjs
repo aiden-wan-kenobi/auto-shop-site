@@ -1,3 +1,4 @@
+import './verify-booking.mjs';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
@@ -16,6 +17,9 @@ const files = readdirSync(dist, { recursive: true, withFileTypes: true })
 
 for (const file of files) {
   const html = read(file);
+  const links = [...html.matchAll(/href="(https:\/\/myalp\.io\/[^"]+)"/g)];
+  assert.ok(links.length >= 4 && links.every(([, url]) => url === business.booking), 'Unexpected booking links on ' + file);
+  assert.ok(html.includes('resolveBookingUrl'), 'Missing booking resolver on ' + file);
   assert.equal(html.split('googletagmanager.com/gtm.js?id=GTM-KLQWVZJ7').length - 1, 1, 'Expected one Google tag on ' + file);
 }
 

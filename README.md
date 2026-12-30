@@ -25,7 +25,7 @@ The Google Search Console web export covers November 30, 2025 through November 2
 
 ## Content
 
-Business details and the AutoLeap appointment URL live in `src/data/business.mjs`. Services and vehicle details live in `src/data/services.mjs` and `src/data/vehicles.mjs`. Page metadata and the review excerpts live in `src/data/pages.mjs`.
+Business details and the AutoLeap appointment URLs live in `src/data/business.mjs`. Services and vehicle details live in `src/data/services.mjs` and `src/data/vehicles.mjs`. Page metadata and the review excerpts live in `src/data/pages.mjs`.
 
 Contact and scheduling use direct phone and AutoLeap links. The review page links to the shop’s Google listing. The previous vendor widgets for promotions, job applications, vehicle inventory, rewards, and texting are represented by call-based pages. Confirm any active offers, listings, or replacement integrations before making those features part of the new site.
 
@@ -41,5 +41,11 @@ Contact and scheduling use direct phone and AutoLeap links. The review page link
 Only https://www.markssc.com loads GTM-KLQWVZJ7. Its published Google tag handles page views and currently sends to GA4 stream G-XVZP36JW4M. Avoid adding a second GA4 configuration or duplicate click triggers.
 
 The site sends phone_click, booking_click, directions_click and google_listing_click. These measure clicks to call, open AutoLeap, start directions or open the Google listing. Completed calls, bookings and reviews require separate confirmation from the destination. GA4's automatic outbound click event may also appear for the same interaction.
+
+The shared Booking component resolves every AutoLeap link. Exact `utm_source=google&utm_medium=cpc&utm_campaign=msc_pmax_2027` visits select `https://myalp.io/eom6az`. The default and no-JavaScript destination is `https://myalp.io/ukpeoc`. Each new visit carrying any of those UTM fields or a Google click ID replaces the prior attribution, including its IDs. Untagged visits retain the selection without extending the 30-day window.
+
+The site uses first-party localStorage (`msc.booking`) for the selection, expiry and any gclid, gbraid or wbraid. Expired records are discarded on access. IDs stay out of the booking URL and custom click parameters. Global Privacy Control, Do Not Track and denied gtag ad_storage disable persistence and clear attribution. The site remembers an ad_storage denial until a grant. Without storage, only the current URL determines the destination.
+
+For booking_click, register lead_source as an event-scoped dimension with values msc_pmax_2027 and default. A booking click measures intent only.
 
 Register cta_location as an event-scoped custom dimension to compare header, mobile_menu, mobile_bar, content and footer. Use the built-in page path to identify the originating service page. Check Realtime after deployment and mark booking_click and phone_click as key events if measuring contact intent.
