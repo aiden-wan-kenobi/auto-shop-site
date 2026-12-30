@@ -4,7 +4,7 @@ import PageHeader from '../../components/PageHeader.astro';
 import Actions from '../../components/Actions.astro';
 import Icon from '../../components/Icon.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
-import { breadcrumbs, servicesPath } from '../../data/business.mjs';
+import { breadcrumbs, servicesPath, origin, shopSchema } from '../../data/business.mjs';
 import { bySlug, categories, services, serviceHref } from '../../data/services.mjs';
 
 export function getStaticPaths() {
@@ -16,13 +16,28 @@ const items = [
   { label: 'Auto repair services', href: servicesPath },
   { label: service.title, href: serviceHref(service.slug) },
 ];
+const description = service.description ?? service.intro;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    breadcrumbs(items),
+    {
+      '@type': 'Service',
+      name: service.title,
+      description,
+      url: origin + serviceHref(service.slug),
+      provider: { '@id': shopSchema['@id'], name: shopSchema.name, url: shopSchema.url },
+      areaServed: { '@type': 'City', name: 'Yorktown, Indiana' },
+    },
+  ],
+};
 const related = service.related.map((slug: string) => {
   const item = bySlug.get(slug);
   if (!item) throw new Error(`Unknown related service: ${slug}`);
   return item;
 });
 ---
-<Layout title={service.title + ' in Yorktown, IN | Mark’s Service Center'} description={service.description ?? service.intro} schema={breadcrumbs(items)}>
+<Layout title={service.title + ' in Yorktown, IN | Mark’s Service Center'} description={description} schema={schema}>
   <PageHeader heading={service.title + ' in Yorktown, IN'} intro={service.intro} items={items} eyebrow={category.name}/>
   <section class="section">
     <div class="shell content-grid">
