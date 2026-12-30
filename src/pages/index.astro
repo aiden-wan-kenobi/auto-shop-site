@@ -5,7 +5,7 @@ import Icon from '../components/Icon.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import ServiceFinder from '../components/ServiceFinder.astro';
 import ShopVisit from '../components/ShopVisit.astro';
-import { bySlug, serviceHref } from '../data/services.mjs';
+import { getService, serviceHref } from '../data/services.mjs';
 import { reviews } from '../data/pages.mjs';
 import { business, servicesPath, shopSchema } from '../data/business.mjs';
 
@@ -17,7 +17,7 @@ const featured = [
   ['heating-and-air-conditioning-service-in-yorktown-in', 'Get comfortable in any Indiana season.'],
   ['wheel-alignment-service-in-yorktown-in', 'Help your car track straight and tires wear evenly.'],
 ];
-const fleet = bySlug.get('fleet-service')!;
+const fleet = getService('fleet-service');
 const featuredReview = reviews[0];
 const trust = [
   { icon: 'shield', title: '24 months / 24,000 miles', detail: 'Parts & labor warranty' },
@@ -54,7 +54,7 @@ const trust = [
         <div><span class="eyebrow">Maintenance & repair</span><h2>How can we help?</h2></div>
         <a class="button outline" href={servicesPath}>View all services</a>
       </div>
-      <div class="service-grid">{featured.map(([slug, description]) => <ServiceCard service={bySlug.get(slug)} description={description}/>)}</div>
+      <div class="service-grid">{featured.map(([slug, description]) => <ServiceCard service={getService(slug)} description={description}/>)}</div>
     </div>
   </section>
 

@@ -1,0 +1,32 @@
+---
+import { business, servicesPath } from '../data/business.mjs';
+import Icon from './Icon.astro';
+---
+<footer class="site-footer">
+  <div class="shell footer-grid">
+    <div class="footer-brand">
+      <a href="/" aria-label="Mark’s Service Center home"><img src="/images/emblem.webp" width="320" height="196" alt="Mark’s Service Center" loading="lazy"/></a>
+      <p>Independent auto repair in<br/>Yorktown, Indiana, since 2005.</p>
+    </div>
+    <div>
+      <h2>Visit the shop</h2>
+      <address><a href="/directions">{business.street}<br/>{business.city}</a></address>
+      <p>{business.hours}</p>
+      <a href={business.tel}>{business.phone}</a><br/>
+      <a href={business.booking}>Book online</a>
+    </div>
+    <div>
+      <h2>Explore</h2>
+      <ul><li><a href={servicesPath}>Auto repair services</a></li><li><a href="/vehicles">Vehicles we service</a></li><li><a href="/about">About the shop</a></li><li><a href="/careers">Careers</a></li></ul>
+    </div>
+    <div>
+      <h2>Customer resources</h2>
+      <ul><li><a href="/appointments">Appointments</a></li><li><a href="/specials">Service specials</a></li><li><a href="/reviews">Read reviews</a></li><li><a href="/leave-a-review">Leave a review</a></li><li><a href="/cars-for-sale">Cars for sale</a></li></ul>
+    </div>
+  </div>
+  <div class="shell footer-base"><small>© {new Date().getFullYear()} {business.name}</small><a href="/contact">Contact</a></div>
+</footer>
+<nav class="mobile-actions" aria-label="Quick contact">
+  <a href={business.tel}><Icon name="phone" size={19}/>Call the shop</a>
+  <a href={business.booking}><Icon name="calendar" size={20}/>Book online</a>
+</nav>

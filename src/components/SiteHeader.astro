@@ -1,0 +1,43 @@
+---
+import { business, servicesPath } from '../data/business.mjs';
+import Icon from './Icon.astro';
+
+interface Props { path: string }
+const { path } = Astro.props;
+const menu = [
+  { label: 'Services', href: servicesPath },
+  { label: 'About', href: '/about' },
+  { label: 'Reviews', href: '/reviews' },
+  { label: 'Specials', href: '/specials' },
+  { label: 'Visit us', href: '/contact' },
+];
+
+const active = (href: string) => path === href || path.startsWith(href + '/');
+---
+<div class="topbar">
+  <div class="shell top-inner">
+    <a href="/directions"><Icon name="pin" size={15}/>6500 W Kilgore Ave, Yorktown, IN</a>
+    <div class="top-right">
+      <span><Icon name="clock" size={15}/>{business.hours}</span>
+      <a href={business.tel}><Icon name="phone" size={14}/>{business.phone}</a>
+    </div>
+  </div>
+</div>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a href="/" class="brand" aria-label="Mark’s Service Center home">
+      <img src="/images/logo.webp" alt="" width="600" height="200"/>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      {menu.map(({ href, label }) => <a href={href} aria-current={active(href) ? 'page' : undefined}>{label}</a>)}
+    </nav>
+    <a class="button primary header-book" href={business.booking}><Icon name="calendar" size={19}/>Book online</a>
+    <details class="mobile-menu">
+      <summary><Icon name="menu" size={22}/><span>Menu</span></summary>
+      <nav aria-label="Mobile navigation">
+        {menu.map(({ href, label }) => <a href={href} aria-current={active(href) ? 'page' : undefined}>{label}</a>)}
+        <a href={business.booking}>Book online</a>
+      </nav>
+    </details>
+  </div>
+</header>
