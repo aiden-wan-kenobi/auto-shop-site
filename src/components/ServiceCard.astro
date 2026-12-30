@@ -1,6 +1,11 @@
 ---
 import { serviceHref } from '../data/services.mjs';
 import Icon from './Icon.astro';
+
+interface Props {
+  service: { slug: string; icon: string; name: string };
+  description?: string;
+}
 const { service, description } = Astro.props;
 ---
 <a href={serviceHref(service.slug)} class="service-card">

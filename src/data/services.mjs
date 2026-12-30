@@ -211,5 +211,13 @@ export const services = [
   },
 ];
 
-export const bySlug = new Map(services.map(service => [service.slug, service]));
+const bySlug = new Map(services.map(service => [service.slug, service]));
+
+/** @param {string} slug */
+export function getService(slug) {
+  const service = bySlug.get(slug);
+  if (!service) throw new Error(`Unknown service: ${slug}`);
+  return service;
+}
+
 export const serviceHref = slug => '/yorktown-automobile-repairs/' + slug;

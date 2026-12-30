@@ -4,6 +4,12 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { business, origin, servicesPath, shopSchema } from '../src/data/business.mjs';
+import { getService, services } from '../src/data/services.mjs';
+
+for (const service of services) {
+  assert.equal(getService(service.slug), service, 'Duplicate service slug: ' + service.slug);
+}
+assert.throws(() => getService('missing-service'), /Unknown service: missing-service/);
 
 const root = new URL('../', import.meta.url);
 const dist = new URL('dist/', root);

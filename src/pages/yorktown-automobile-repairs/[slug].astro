@@ -5,7 +5,7 @@ import Actions from '../../components/Actions.astro';
 import Icon from '../../components/Icon.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
 import { breadcrumbs, servicesPath, origin, shopSchema } from '../../data/business.mjs';
-import { bySlug, categories, services, serviceHref } from '../../data/services.mjs';
+import { getService, categories, services, serviceHref } from '../../data/services.mjs';
 
 export function getStaticPaths() {
   return services.map(service => ({ params: { slug: service.slug }, props: { service } }));
@@ -31,11 +31,7 @@ const schema = {
     },
   ],
 };
-const related = service.related.map((slug: string) => {
-  const item = bySlug.get(slug);
-  if (!item) throw new Error(`Unknown related service: ${slug}`);
-  return item;
-});
+const related = service.related.map(getService);
 ---
 <Layout title={service.title + ' in Yorktown, IN | Mark’s Service Center'} description={description} schema={schema}>
   <PageHeader heading={service.title + ' in Yorktown, IN'} intro={service.intro} items={items} eyebrow={category.name}/>

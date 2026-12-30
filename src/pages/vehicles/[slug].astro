@@ -4,7 +4,7 @@ import PageHeader from '../../components/PageHeader.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
 import Actions from '../../components/Actions.astro';
 import { breadcrumbs } from '../../data/business.mjs';
-import { bySlug } from '../../data/services.mjs';
+import { getService } from '../../data/services.mjs';
 import { vehicles, vehicleHref } from '../../data/vehicles.mjs';
 
 export function getStaticPaths() {
@@ -25,6 +25,6 @@ const items = [{ label: 'Vehicles we service', href: '/vehicles' }, { label: veh
   </div></section>
   <section class="section related"><div class="shell">
     <h2>Services to consider</h2>
-    <div class="service-grid">{vehicle.links.map((slug: string) => <ServiceCard service={bySlug.get(slug)}/>)}</div>
+    <div class="service-grid">{vehicle.links.map((slug: string) => <ServiceCard service={getService(slug)}/>)}</div>
   </div></section>
 </Layout>
