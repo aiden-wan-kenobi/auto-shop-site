@@ -1,0 +1,71 @@
+---
+import { business } from '../data/business.mjs';
+---
+<script define:vars={{ fallback: business.booking, paid: business.pmaxBooking }}>
+  const key = 'msc.booking';
+  const lifetime = 30 * 86400000;
+  const query = new URLSearchParams(location.search);
+  const campaign = { utm_source: 'google', utm_medium: 'cpc', utm_campaign: 'msc_pmax_2027' };
+  const matches = Object.entries(campaign).every(([name, value]) => query.get(name) === value);
+  const ids = {};
+  for (const [name, value] of query) {
+    const field = name.toLowerCase();
+    if (['gclid', 'gbraid', 'wbraid'].includes(field) && value) ids[field] = value;
+  }
+  const tagged = Object.keys(campaign).some(name => query.has(name)) || Object.keys(ids).length > 0;
+  const links = document.querySelectorAll(`a[href="${fallback}"]`);
+
+  const optOut = 'msc.adStorageDenied';
+  function latestConsent() {
+    let consent;
+    for (const command of window.dataLayer || []) {
+      if (command?.[0] === 'consent' && command[2]?.ad_storage) consent = command[2].ad_storage;
+    }
+    return consent;
+  }
+
+  function resolveBookingUrl(newVisit, consent) {
+    const current = matches ? paid : fallback;
+    try {
+      // Only a fresh consent command can change a preference saved by another tab.
+      if (consent === 'denied') {
+        localStorage.removeItem(key);
+        localStorage.setItem(optOut, '1');
+        return current;
+      }
+      if (consent === 'granted') localStorage.removeItem(optOut);
+      if (navigator.globalPrivacyControl || navigator.doNotTrack === '1' || localStorage.getItem(optOut)) {
+        localStorage.removeItem(key);
+        return current;
+      }
+      if (newVisit && tagged) {
+        localStorage.removeItem(key);
+        if (!matches && !Object.keys(ids).length) return fallback;
+        // Replace the entire touch so click IDs never carry over to another campaign.
+        localStorage.setItem(key, JSON.stringify({ matches, ...ids, expires: Date.now() + lifetime }));
+        return current;
+      }
+      const raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      const saved = JSON.parse(raw);
+      if (Number.isFinite(saved?.expires) && saved.expires > Date.now()) {
+        return saved.matches === true ? paid : fallback;
+      }
+      localStorage.removeItem(key);
+    } catch {
+      // Storage may be blocked or contain invalid data.
+      return current;
+    }
+    return fallback;
+  }
+
+  function updateLinks(newVisit = false, consent) {
+    const url = resolveBookingUrl(newVisit, consent);
+    for (const link of links) link.href = url;
+  }
+
+  updateLinks(performance.getEntriesByType('navigation')[0]?.type !== 'back_forward', latestConsent());
+  window.addEventListener('pageshow', event => { if (event.persisted) updateLinks(); });
+  window.addEventListener('storage', event => { if (!event.key || event.key === key || event.key === optOut) updateLinks(); });
+  window.addEventListener('msc-consent', () => updateLinks(true, latestConsent()));
+</script>

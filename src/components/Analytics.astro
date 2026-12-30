@@ -4,15 +4,19 @@ import { business, origin } from '../data/business.mjs';
 const actions = {
   [business.tel]: 'phone_click',
   [business.booking]: 'booking_click',
+  [business.pmaxBooking]: 'booking_click',
   [business.directions]: 'directions_click',
   [business.maps]: 'google_listing_click',
 };
 ---
-<script define:vars={{ origin, actions }}>
+<script define:vars={{ origin, actions, pmaxBooking: business.pmaxBooking }}>
   // The published container configures GA4 and sends the initial page view.
   if (location.origin === origin) {
     window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag = function () {
+      window.dataLayer.push(arguments);
+      if (arguments[0] === 'consent' && arguments[2]?.ad_storage) window.dispatchEvent(new Event('msc-consent'));
+    };
     window.gtag('js', new Date());
 
     const tag = document.createElement('script');
@@ -30,7 +34,11 @@ const actions = {
         : link.closest('.site-header, .topbar') ? 'header'
         : link.closest('.site-footer') ? 'footer'
         : 'content';
-      window.gtag('event', action, { cta_location: placement });
+      const params = { cta_location: placement };
+      if (action === 'booking_click') {
+        params.lead_source = link.href === pmaxBooking ? 'msc_pmax_2027' : 'default';
+      }
+      window.gtag('event', action, params);
     });
   }
 </script>

@@ -8,7 +8,8 @@ export const business = {
   street: '6500 W Kilgore Ave',
   city: 'Yorktown, IN 47396',
   hours: 'Mon–Fri · 7:30 AM–5:00 PM',
-  booking: 'https://myalp.io/ohj3sn',
+  booking: 'https://myalp.io/ukpeoc',
+  pmaxBooking: 'https://myalp.io/eom6az',
   maps: 'https://www.google.com/maps?cid=1685212111322979603',
   directions: 'https://www.google.com/maps/dir/?api=1&destination=6500+W+Kilgore+Ave%2C+Yorktown%2C+IN+47396',
 };
